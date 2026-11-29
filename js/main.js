@@ -332,6 +332,12 @@ document.addEventListener('DOMContentLoaded', () => {
       branch: 'main',
       title: 'AI Prescribing Template Generator',
     },
+    'twilio-sms': {
+      owner: 'abdul-rehman-amer-baig',
+      repo: '-usecase-system-design-twilio-sms-system',
+      branch: 'main',
+      title: 'Safe, Low-Cost SMS with Twilio',
+    },
     'task-scheduling': {
       owner: 'abdul-rehman-amer-baig',
       repo: 'usecase-system-design-task-scheduling',
@@ -420,6 +426,14 @@ document.addEventListener('DOMContentLoaded', () => {
       readmeModalBody.querySelectorAll('pre code[class*="language-"]').forEach((block) => {
         const lang = block.className.match(/language-(\S+)/)[1];
         if (window.hljs && hljs.getLanguage(lang)) hljs.highlightElement(block);
+      });
+      readmeModalBody.querySelectorAll('table').forEach((table) => {
+        const labels = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+        table.querySelectorAll('tbody tr').forEach((tr) => {
+          [...tr.children].forEach((cell, i) => {
+            if (labels[i]) cell.dataset.label = labels[i];
+          });
+        });
       });
       readmeModalBody.querySelectorAll('img').forEach((img) => {
         const src = img.getAttribute('src');

@@ -2257,6 +2257,142 @@ h1, h2, h3, p {
   color: #bef264;
 }
 
+.showcase-icon-rose {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  color: #e11d48;
+}
+
+[data-theme="dark"] .showcase-icon-rose {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fda4af;
+}
+
+.showcase-glow-rose {
+  background: #f43f5e;
+}
+
+[data-theme="dark"] .showcase-glow-rose {
+  background: #e11d48;
+}
+
+/* SMS segment meter: each bar is an alert's length against Twilio's 160-character segment limit. */
+.sms-meter {
+  --sms-limit: 71.43%; /* 160 of a 224-character scale */
+  --sms-rose: #e11d48;
+  --sms-neutral: rgba(120, 120, 135, 0.45);
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.75rem 0 1.1rem;
+  padding: 0.85rem 0.9rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .sms-meter {
+  --sms-rose: #fb7185;
+  --sms-neutral: rgba(170, 170, 185, 0.35);
+}
+
+.sms-meter-scale,
+.sms-meter-row {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) 4.75rem;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.sms-meter-scale {
+  height: 0.9rem;
+}
+
+.sms-meter-limit {
+  grid-column: 2;
+  position: relative;
+  left: var(--sms-limit);
+  width: max-content;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.sms-meter-label {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.sms-meter-track {
+  position: relative;
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.sms-meter-track::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: var(--sms-limit);
+  border-left: 2px dashed var(--text-tertiary);
+}
+
+.sms-meter-fill {
+  display: block;
+  height: 100%;
+  width: 66%;
+  border-radius: inherit;
+  background: var(--sms-rose);
+}
+
+.sms-meter-fill-over {
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    var(--sms-neutral) 0 var(--sms-limit),
+    var(--sms-rose) var(--sms-limit) 100%
+  );
+}
+
+.sms-meter-result {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sms-meter-result strong {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sms-meter-row-after .sms-meter-result strong {
+  color: var(--sms-rose);
+}
+
+.sms-meter-caption {
+  margin: 0.15rem 0 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+@container (max-width: 340px) {
+  .sms-meter-scale,
+  .sms-meter-row {
+    grid-template-columns: 2.9rem minmax(0, 1fr) 4.1rem;
+    gap: 0.5rem;
+  }
+}
+
 .readme-modal {
   position: fixed;
   top: 0;
@@ -2597,15 +2733,6 @@ h1, h2, h3, p {
   border-bottom: none;
 }
 
-@media (max-width: 640px) {
-  .readme-modal-body table {
-    display: block;
-    width: max-content;
-    max-width: 100%;
-    overflow-x: auto;
-  }
-}
-
 .readme-modal-body th {
   background: var(--bg-secondary);
   color: var(--text-primary);
@@ -2633,6 +2760,69 @@ h1, h2, h3, p {
 
 [data-theme="dark"] .readme-modal-body tbody tr:nth-child(even) td {
   background: #1a1a1a;
+}
+
+/* On phones, each table row becomes its own card, with every cell labelled by its column header. */
+@media (max-width: 640px) {
+  .readme-modal-body table {
+    display: block;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .readme-modal-body thead {
+    display: none;
+  }
+
+  .readme-modal-body tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .readme-modal-body tbody tr {
+    display: block;
+    border: 1px solid var(--border-hover);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .readme-modal-body tbody tr td,
+  [data-theme="dark"] .readme-modal-body tbody tr td {
+    display: block;
+    border-right: none;
+    background: transparent;
+  }
+
+  .readme-modal-body tbody tr td:first-child,
+  [data-theme="dark"] .readme-modal-body tbody tr td:first-child {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  [data-theme="dark"] .readme-modal-body tbody tr {
+    border-color: #2e2e2e;
+  }
+
+  [data-theme="dark"] .readme-modal-body tbody tr td:first-child {
+    background: #1f1f1f;
+  }
+
+  .readme-modal-body tbody tr td:last-child {
+    border-bottom: none;
+  }
+
+  .readme-modal-body td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
 }
 
 @media (max-width: 640px) {
