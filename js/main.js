@@ -549,7 +549,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const PLANNED_WRITE_UPS = [
-    { title: 'The Twilio bill that doubled', theme: 'Cost & Performance' },
     { title: 'Building recurring subscriptions on Stripe', theme: 'Payments' },
     { title: 'Splitting payments across vendors with Mollie', theme: 'Payments' },
     { title: 'AI Scribe: consultation notes from conversation', theme: 'AI & Healthcare' },
