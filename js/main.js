@@ -549,12 +549,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const PLANNED_WRITE_UPS = [
+    { title: 'Background jobs without Redis or Celery', theme: 'Cost & Performance' },
     { title: 'Building recurring subscriptions on Stripe', theme: 'Payments' },
     { title: 'Splitting payments across vendors with Mollie', theme: 'Payments' },
     { title: 'AI Scribe: consultation notes from conversation', theme: 'AI & Healthcare' },
     { title: 'Telehealth billing by call duration', theme: 'AI & Healthcare' },
     { title: 'Wallet auto top-up with payment_intent', theme: 'Payments' },
-    { title: 'Background jobs without Redis or Celery', theme: 'Cost & Performance' },
     { title: 'Short-lived access tokens and a refresh flow', theme: 'Security' },
     { title: 'Reviewing code for a team of two', theme: 'Leadership' },
   ];
