@@ -490,7 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     readmeModalCopyLink.addEventListener('click', async () => {
       const key = useCaseKeyFromHash();
-      const url = `${location.href.split('#')[0]}${key ? USE_CASE_HASH_PREFIX + key : ''}`;
+      const url = key ? `${location.origin}/writings/${key}/` : location.href.split('#')[0];
       try {
         await navigator.clipboard.writeText(url);
         readmeModalCopyLabel.textContent = 'Copied!';
